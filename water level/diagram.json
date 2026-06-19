@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "author": "Thirukumaran",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": -38.4, "left": -129.56, "attrs": {} },
+    {
+      "type": "wokwi-led",
+      "id": "led1",
+      "top": 54,
+      "left": 416.6,
+      "attrs": { "color": "limegreen" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led2",
+      "top": -32.4,
+      "left": 397.4,
+      "attrs": { "color": "red" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led3",
+      "top": 159.6,
+      "left": 397.4,
+      "attrs": { "color": "blue" }
+    },
+    { "type": "wokwi-hc-sr04", "id": "ultrasonic1", "top": 49.5, "left": -359.3, "attrs": {} },
+    {
+      "type": "wokwi-lcd1602",
+      "id": "lcd1",
+      "top": -70.4,
+      "left": -4,
+      "attrs": { "pins": "i2c" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 138.35,
+      "left": 163.2,
+      "attrs": { "value": "220" }
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "lcd1:GND", "esp:GND.2", "black", [ "h-28.8", "v28.8" ] ],
+    [ "lcd1:VCC", "esp:5V", "red", [ "h-124.8", "v192.1" ] ],
+    [ "lcd1:SCL", "esp:22", "green", [ "h-28.8", "v19.5" ] ],
+    [ "lcd1:SDA", "esp:21", "green", [ "h-28.8", "v57.8" ] ],
+    [ "esp:5", "ultrasonic1:TRIG", "magenta", [ "h-249.6", "v67.2" ] ],
+    [ "ultrasonic1:ECHO", "esp:18", "blue", [ "v-76.8", "h239.2" ] ],
+    [ "ultrasonic1:GND", "esp:GND.2", "black", [ "v-153.6", "h229.2" ] ],
+    [ "ultrasonic1:VCC", "esp:5V", "red", [ "v19.2", "h163.2" ] ],
+    [ "led2:C", "r1:2", "green", [ "v134.4", "h-191.6" ] ],
+    [ "led1:C", "r1:2", "green", [ "v48", "h-210.8" ] ],
+    [ "led3:C", "r1:2", "green", [ "v-57.6", "h-191.6" ] ],
+    [ "r1:1", "esp:GND.2", "black", [ "v-153.6", "h-192" ] ],
+    [ "led2:A", "esp:25", "red", [ "v57.6", "h-547.2" ] ],
+    [ "led1:A", "esp:26", "green", [ "v-19.2", "h-566.4" ] ],
+    [ "led3:A", "esp:27", "blue", [ "v-115.2", "h-547.2" ] ]
+  ],
+  "dependencies": {}
+}
